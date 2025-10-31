@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Painel · Sistema de Pagamentos{% endblock %}
+{% block content %}
+<h1>Olá, {{ user.username }}!</h1>
+<div class="card">
+  <div class="balance">Saldo atual: <strong>{{ '%.2f'|format(user.balance) }} €</strong></div>
+  <div style="margin-top:12px; display:flex; gap:10px;">
+    <a href="{{ url_for('transfer') }}"><button>Nova Transferência</button></a>
+    <a href="{{ url_for('history') }}"><button>Ver Histórico</button></a>
+  </div>
+</div>
+
+<h2 style="margin-top:24px;">Outros utilizadores</h2>
+<div class="card">
+  {% if other_users %}
+    <ul>
+      {% for u in other_users %}
+        <li>{{ u.username }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Não há outros utilizadores ainda. Crie outra conta para testar transferências.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sistema de Pagamentos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">Pagamentos</a>
+        <div class="menu">
+          {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}">Painel</a>
+            <a href="{{ url_for('transfer') }}">Transferir</a>
+            <a href="{{ url_for('history') }}">Histórico</a>
+            <a href="{{ url_for('logout') }}">Sair</a>
+          {% else %}
+            <a href="{{ url_for('login') }}">Entrar</a>
+            <a href="{{ url_for('register') }}">Registar</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flash">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="container">&copy; {{ 2025 }} Sistema de Pagamentos</div>
+    </footer>
+  </body>
+  </html>
+
+

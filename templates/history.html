@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Histórico · Sistema de Pagamentos{% endblock %}
+{% block content %}
+<h1>Histórico de Transações</h1>
+{% if items %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>De</th>
+        <th>Para</th>
+        <th>Montante (€)</th>
+        <th>Data (UTC)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in items %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.sender }}</td>
+        <td>{{ t.receiver }}</td>
+        <td>{{ '%.2f'|format(t.amount) }}</td>
+        <td>{{ t.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="card">Sem transações ainda.</div>
+{% endif %}
+{% endblock %}
+
+

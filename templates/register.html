@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Registar · Sistema de Pagamentos{% endblock %}
+{% block content %}
+<h1>Registar</h1>
+<form method="post" class="card">
+  <label>Utilizador
+    <input type="text" name="username" required>
+  </label>
+  <label>Palavra-passe
+    <input type="password" name="password" required>
+  </label>
+  <button type="submit">Criar Conta</button>
+</form>
+<p>Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+{% endblock %}
+
+

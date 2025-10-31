@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Transferir · Sistema de Pagamentos{% endblock %}
+{% block content %}
+<h1>Nova Transferência</h1>
+<form method="post" class="card" style="max-width:460px;">
+  <label>Destinatário
+    <select name="recipient" required>
+      <option value="" disabled selected>Escolha um utilizador</option>
+      {% for r in recipients %}
+        <option value="{{ r }}">{{ r }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Montante (€)
+    <input type="number" name="amount" min="0.01" step="0.01" required>
+  </label>
+  <button type="submit">Enviar</button>
+</form>
+{% endblock %}
+
+
